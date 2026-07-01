@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pemancingan Parles</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        --primary: #0f766e;
+        --primary-dark: #134e4a;
+        --accent: #38bdf8;
+        --surface: #f8fafc;
+        --text: #0f172a;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color: var(--text);
+        background: linear-gradient(135deg, #f8fcff 0%, #eef7f7 100%);
+      }
+
+      .navbar {
+        background: rgba(15, 23, 42, 0.95) !important;
+        backdrop-filter: blur(10px);
+      }
+
+      .hero {
+        min-height: 100vh;
+        background: linear-gradient(90deg, rgba(2, 6, 23, 0.8), rgba(2, 6, 23, 0.35)),
+          url("https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+        color: #fff;
+      }
+
+      .hero-card {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+      }
+
+      .card-hover {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.15);
+      }
+
+      .section-title {
+        color: var(--primary-dark);
+        font-weight: 700;
+      }
+
+      .price-badge {
+        background: linear-gradient(135deg, var(--accent), var(--primary));
+        color: #fff;
+      }
+
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid #dbeafe;
+      }
+
+      .admin-dashboard {
+        background: #ffffff;
+        border-radius: 1rem;
+        border: 1px solid #e2e8f0;
+      }
+
+      .status-pill {
+        min-width: 140px;
+        text-align: center;
+      }
+
+      .toggle-password {
+        cursor: pointer;
+      }
+
+      .hero .btn-outline-light:hover {
+        background: #fff;
+        color: var(--primary-dark);
+      }
+
+      .gallery-card {
+        overflow: hidden;
+        border-radius: 1.2rem;
+      }
+
+      .gallery-card img {
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .gallery-card:hover img {
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#home">
+          <i class="bi bi-water me-2"></i>Pemancingan Parles
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kolam">Daftar Kolam</a></li>
+            <li class="nav-item"><a class="nav-link" href="#booking">Booking Tempat</a></li>
+            <li class="nav-item">
+              <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#authModal">
+                Login / Daftar
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="btn btn-info btn-sm text-white" data-bs-toggle="modal" data-bs-target="#adminModal">
+                Admin
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header id="home" class="hero d-flex align-items-center">
+      <div class="container py-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="hero-card p-4 p-lg-5 rounded-4">
+              <p class="text-info mb-3 fw-semibold">Tempat santai, nyaman, dan penuh sensasi memancing</p>
+              <h1 class="display-4 fw-bold mb-3">Selamat Datang di Pemancingan Parles</h1>
+              <p class="lead text-light-emphasis mb-4">
+                Nikmati suasana pemancingan modern dengan kolam unggulan, fasilitas nyaman, dan sistem booking cepat.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="#booking" class="btn btn-info btn-lg text-white">Booking Sekarang</a>
+                <a href="#kolam" class="btn btn-outline-light btn-lg">Lihat Kolam</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-card p-4 rounded-4">
+              <h5 class="fw-bold mb-3"><i class="bi bi-stars me-2"></i>Kenapa pelanggan suka?</h5>
+              <ul class="list-unstyled mb-0">
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Lokasi strategis dan aman</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Kolam dengan kualitas air terjaga</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Booking real-time dan transparan</li>
+                <li><i class="bi bi-check-circle-fill text-info me-2"></i>Fasilitas lengkap untuk keluarga</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="py-5" id="kolam">
+        <div class="container">
+          <div class="text-center mb-5">
+            <p class="text-info fw-semibold mb-2">Pilihan Kolam Premium</p>
+            <h2 class="section-title display-6">Daftar Kolam & Gambar Ikan</h2>
+            <p class="text-muted">Pilih jenis kolam favorit Anda sesuai target tangkapan dan budget.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+              <div class="card h-100 border-0 shadow-sm card-hover">
+                <img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Ikan Nila" height="220" />
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title mb-0">Ikan Nila</h5>
+                    <span class="badge price-badge">Rp 15.000 / Jam</span>
+                  </div>
+                  <p class="card-text text-muted">Cocok untuk pemula dan keluarga, suasana santai, dan mudah untuk dipancing.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card h-100 border-0 shadow-sm card-hover">
+                <img src="https://images.unsplash.com/photo-1517824806704-9040b037703b?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Ikan Gurame" height="220" />
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title mb-0">Ikan Gurame</h5>
+                    <span class="badge price-badge">Rp 25.000 / Jam</span>
+                  </div>
+                  <p class="card-text text-muted">Kolam premium dengan sensasi menantang dan peluang tangkapan besar.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card h-100 border-0 shadow-sm card-hover">
+                <img src="https://images.unsplash.com/photo-1560762484-813fc97650a0?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Ikan Lele" height="220" />
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title mb-0">Ikan Lele</h5>
+                    <span class="badge price-badge">Rp 12.000 / Jam</span>
+                  </div>
+                  <p class="card-text text-muted">Pilihan hemat dan nyaman untuk sesi santai bersama teman atau keluarga.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card h-100 border-0 shadow-sm card-hover">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Ikan Bawal" height="220" />
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title mb-0">Ikan Bawal</h5>
+                    <span class="badge price-badge">Rp 20.000 / Jam</span>
+                  </div>
+                  <p class="card-text text-muted">Kualitas air baik dan suasana tenang untuk menikmati kegiatan memancing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-4">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm gallery-card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Spot memancing yang indah" />
+                <div class="card-img-overlay d-flex align-items-end p-4">
+                  <div class="bg-dark bg-opacity-50 p-3 rounded-3 text-white">
+                    <h4 class="mb-2">Suasana kolam yang tenang dan estetik</h4>
+                    <p class="mb-0">Nikmati suasana santai sambil menunggu hasil tangkapan di spot yang nyaman.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="row g-4">
+                <div class="col-12">
+                  <div class="card border-0 shadow-sm gallery-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80" alt="Ikan di kolam" />
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="card border-0 shadow-sm gallery-card">
+                    <img src="https://images.unsplash.com/photo-1465353689486-8fd6b8e9c578?auto=format&fit=crop&w=1000&q=80" alt="Pancingan outdoor" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="booking">
+        <div class="container">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+              <div class="card shadow-sm border-0 p-4">
+                <h2 class="section-title mb-3">Form Booking Tempat</h2>
+                <p class="text-muted">Isi data berikut untuk mendapatkan estimasi biaya secara otomatis.</p>
+                <form id="bookingForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="namaPelanggan" class="form-label">Nama Lengkap</label>
+                      <input type="text" class="form-control" id="namaPelanggan" placeholder="Contoh: Budi Santoso" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="jenisKolam" class="form-label">Pilihan Jenis Kolam Ikan</label>
+                      <select class="form-select" id="jenisKolam" required>
+                        <option value="">Pilih jenis kolam</option>
+                        <option value="Nila">Ikan Nila</option>
+                        <option value="Gurame">Ikan Gurame</option>
+                        <option value="Lele">Ikan Lele</option>
+                        <option value="Bawal">Ikan Bawal</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="nomorLapak" class="form-label">Nomor Lapak / Spot</label>
+                      <input type="text" class="form-control" id="nomorLapak" placeholder="Contoh: Lapak 3" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="tanggalBooking" class="form-label">Tanggal Pemesanan</label>
+                      <input type="date" class="form-control" id="tanggalBooking" required />
+                    </div>
+                    <div class="col-12">
+                      <label for="durasiJam" class="form-label">Durasi Booking (Jam)</label>
+                      <input type="number" min="1" class="form-control" id="durasiJam" placeholder="Masukkan durasi dalam jam" required />
+                    </div>
+                  </div>
+
+                  <div class="mt-4 summary-box p-3 rounded-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="fw-semibold">Total Estimasi Biaya</span>
+                      <span id="estimatedTotal" class="fw-bold fs-5 text-primary">Rp 0</span>
+                    </div>
+                    <p id="detailEstimasi" class="text-muted mb-0 mt-2">Pilih jenis kolam dan isi durasi untuk melihat total.</p>
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="button" id="waButton" class="btn btn-success">
+                      <i class="bi bi-whatsapp me-2"></i>Bayar Via WhatsApp
+                    </button>
+                    <button type="reset" class="btn btn-outline-secondary">Reset Form</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="card shadow-sm border-0 p-4">
+                <h3 class="section-title mb-3">Dashboard Admin & Status Booking</h3>
+                <p class="text-muted">Pantau status pemesanan dan update secara cepat.</p>
+                <div id="bookingList" class="d-grid gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm h-100 p-4">
+                <h4 class="section-title mb-3"><i class="bi bi-database me-2"></i>Struktur Database (SQL)</h4>
+                <p class="text-muted">Berikut contoh rancangan tabel agar data booking tersimpan secara permanen.</p>
+                <pre class="bg-dark text-light rounded p-3 overflow-auto"><code>CREATE TABLE bookings (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nama VARCHAR(100) NOT NULL,
+  kolam VARCHAR(50) NOT NULL,
+  lapak VARCHAR(50) NOT NULL,
+  tanggal DATE NOT NULL,
+  durasi INT NOT NULL,
+  total_biaya INT NOT NULL,
+  status VARCHAR(30) DEFAULT 'Menunggu Pembayaran'
+);</code></pre>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm h-100 p-4">
+                <h4 class="section-title mb-3"><i class="bi bi-chat-left-text me-2"></i>Format WhatsApp Otomatis</h4>
+                <p class="text-muted">Setelah menekan tombol, pesan sudah terisi lengkap dengan detail booking.</p>
+                <div class="alert alert-info mb-0" role="alert">
+                  Halo Admin Pemancingan Parles, saya ingin konfirmasi booking tempat. Nama, kolam, lapak, tanggal, durasi, dan total biaya otomatis masuk ke pesan WhatsApp Anda.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="authModalLabel">Masuk atau Daftar</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <ul class="nav nav-tabs" id="authTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#loginPane" type="button" role="tab">Login</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#registerPane" type="button" role="tab">Register</button>
+              </li>
+            </ul>
+            <div class="tab-content mt-4">
+              <div class="tab-pane fade show active" id="loginPane" role="tabpanel">
+                <form>
+                  <div class="mb-3">
+                    <label for="customerEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="customerEmail" required />
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerPassword" class="form-label">Password</label>
+                    <div class="input-group">
+                      <input type="password" class="form-control" id="customerPassword" required />
+                      <span class="input-group-text toggle-password" data-target="customerPassword"><i class="bi bi-eye"></i></span>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">Masuk</button>
+                </form>
+              </div>
+              <div class="tab-pane fade" id="registerPane" role="tabpanel">
+                <form>
+                  <div class="mb-3">
+                    <label for="registerName" class="form-label">Nama Lengkap</label>
+                    <input type="text" class="form-control" id="registerName" required />
+                  </div>
+                  <div class="mb-3">
+                    <label for="registerEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="registerEmail" required />
+                  </div>
+                  <div class="mb-3">
+                    <label for="registerPassword" class="form-label">Password</label>
+                    <div class="input-group">
+                      <input type="password" class="form-control" id="registerPassword" required />
+                      <span class="input-group-text toggle-password" data-target="registerPassword"><i class="bi bi-eye"></i></span>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-success w-100">Daftar</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="adminModal" tabindex="-1" aria-labelledby="adminModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="adminModalLabel">Login Admin</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="adminForm">
+              <div class="mb-3">
+                <label for="adminEmail" class="form-label">Email Admin</label>
+                <input type="email" class="form-control" id="adminEmail" required />
+              </div>
+              <div class="mb-3">
+                <label for="adminPassword" class="form-label">Password Admin</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="adminPassword" required />
+                  <span class="input-group-text toggle-password" data-target="adminPassword"><i class="bi bi-eye"></i></span>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="adminCode" class="form-label">Kode Khusus Admin</label>
+                <input type="text" class="form-control" id="adminCode" required />
+              </div>
+              <button type="submit" class="btn btn-danger w-100">Masuk sebagai Admin</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const tarifPerJam = {
+        Nila: 15000,
+        Gurame: 25000,
+        Lele: 12000,
+        Bawal: 20000,
+      };
+
+      const jenisKolam = document.getElementById('jenisKolam');
+      const durasiJam = document.getElementById('durasiJam');
+      const estimatedTotal = document.getElementById('estimatedTotal');
+      const detailEstimasi = document.getElementById('detailEstimasi');
+      const bookingForm = document.getElementById('bookingForm');
+      const waButton = document.getElementById('waButton');
+
+      function formatRupiah(value) {
+        return new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          maximumFractionDigits: 0,
+        }).format(value);
+      }
+
+      function updateEstimate() {
+        const jenis = jenisKolam.value;
+        const durasi = parseInt(durasiJam.value, 10) || 0;
+        const tarif = tarifPerJam[jenis] || 0;
+        const total = tarif * durasi;
+
+        estimatedTotal.textContent = formatRupiah(total);
+        if (jenis && durasi > 0) {
+          detailEstimasi.textContent = `${jenis} • ${durasi} Jam • ${formatRupiah(tarif)} / jam`;
+        } else {
+          detailEstimasi.textContent = 'Pilih jenis kolam dan isi durasi untuk melihat total.';
+        }
+      }
+
+      [jenisKolam, durasiJam].forEach((element) => {
+        element.addEventListener('input', updateEstimate);
+        element.addEventListener('change', updateEstimate);
+      });
+
+      waButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (!bookingForm.checkValidity()) {
+          bookingForm.reportValidity();
+          return;
+        }
+
+        const nama = document.getElementById('namaPelanggan').value.trim();
+        const kolam = jenisKolam.value;
+        const lapak = document.getElementById('nomorLapak').value.trim();
+        const tanggal = document.getElementById('tanggalBooking').value;
+        const durasi = durasiJam.value;
+        const total = estimatedTotal.textContent;
+
+        const message = `Halo Admin Pemancingan Parles, saya ingin konfirmasi booking tempat.\nNama: ${nama}\nKolam: Ikan ${kolam}\nNomor Lapak: Lapak ${lapak}\nTanggal/Jam: ${tanggal}\nDurasi: ${durasi} Jam\nTotal Estimasi Biaya: ${total}\nMohon informasi nomor rekening dan instruksi verifikasi selanjutnya.`;
+        const waLink = `https://wa.me/6283183283982?text=${encodeURIComponent(message)}`;
+        window.open(waLink, '_blank', 'noopener,noreferrer');
+      });
+
+      document.querySelectorAll('.toggle-password').forEach((button) => {
+        button.addEventListener('click', () => {
+          const targetId = button.getAttribute('data-target');
+          const input = document.getElementById(targetId);
+          const icon = button.querySelector('i');
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          icon.classList.toggle('bi-eye', !isPassword);
+          icon.classList.toggle('bi-eye-slash', isPassword);
+        });
+      });
+
+      document.getElementById('adminForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const adminCode = document.getElementById('adminCode').value.trim();
+        if (adminCode !== 'PARLES2026') {
+          alert('Akses ditolak. Kode khusus admin salah.');
+          return;
+        }
+        alert('Akses admin berhasil. Selamat datang di panel administrator.');
+        const modal = bootstrap.Modal.getInstance(document.getElementById('adminModal'));
+        modal.hide();
+      });
+
+      const initialBookings = [
+        { name: 'Andi Saputra', pool: 'Gurame', lapak: 'Lapak 2', date: '2026-07-02', duration: '4', total: 'Rp 100.000', status: 'Menunggu Pembayaran' },
+        { name: 'Rina Lestari', pool: 'Nila', lapak: 'Lapak 5', date: '2026-07-03', duration: '2', total: 'Rp 30.000', status: 'Diverifikasi' },
+      ];
+
+      const bookingList = document.getElementById('bookingList');
+
+      function renderBookings() {
+        bookingList.innerHTML = initialBookings.map((booking, index) => `
+          <div class="border rounded-3 p-3">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <h6 class="mb-1">${booking.name}</h6>
+                <p class="mb-1 text-muted small">${booking.pool} • ${booking.lapak} • ${booking.date}</p>
+                <p class="mb-0 text-muted small">Durasi: ${booking.duration} Jam • ${booking.total}</p>
+              </div>
+              <span class="badge rounded-pill bg-info text-dark status-pill">${booking.status}</span>
+            </div>
+            <button class="btn btn-sm btn-outline-primary mt-3 toggle-status" data-index="${index}">Ubah Status</button>
+          </div>
+        `).join('');
+      }
+
+      bookingList.addEventListener('click', (event) => {
+        if (event.target.classList.contains('toggle-status')) {
+          const index = Number(event.target.getAttribute('data-index'));
+          const statuses = ['Menunggu Pembayaran', 'Diverifikasi', 'Selesai'];
+          const current = initialBookings[index].status;
+          const next = statuses[(statuses.indexOf(current) + 1) % statuses.length];
+          initialBookings[index].status = next;
+          renderBookings();
+        }
+      });
+
+      renderBookings();
+      updateEstimate();
+    </script>
+  </body>
+</html>
